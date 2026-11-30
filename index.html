@@ -14,13 +14,14 @@
   <meta name="theme-color" content="#0d0d10">
   <meta name="apple-mobile-web-app-title" content="Devil's Game">
   <style>
+/* 눈이 덜 피로하도록: 완전한 검정 대신 아주 어두운 남색 바탕, 보조 글자는 대비를 높임 */
 :root {
-  --bg: #0d0d10;
-  --bg2: #16161b;
-  --bg3: #1f1f26;
-  --line: #2c2c36;
-  --text: #ececf1;
-  --muted: #9a9aa8;
+  --bg: #111217;
+  --bg2: #1a1b22;
+  --bg3: #252630;
+  --line: #31323e;
+  --text: #ecedf2;
+  --muted: #b2b4c3;
   --red: #e5383b;
   --red2: #a4161a;
   --gold: #f2c14e;
@@ -31,7 +32,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; line-height: 1.5; -webkit-text-size-adjust: 100%; }
 body { min-height: 100vh; }
 #app { max-width: 1180px; margin: 0 auto; padding: 16px 16px 60px; }
 button { font: inherit; color: inherit; }
@@ -70,12 +71,14 @@ h2, h3 { margin: 0; }
 .fid.none { color: var(--muted); }
 .gname { font-size: 19px; font-weight: 700; }
 .gen { font-size: 12px; color: var(--muted); }
-.gsum { font-size: 13px; color: #c8c8d2; line-height: 1.5; flex: 1; }
+.gsum { font-size: 14px; color: var(--muted); line-height: 1.55; flex: 1; }
 .gplayers { font-size: 12px; color: var(--muted); }
 
 /* ---------- 게임 공통 ---------- */
 .topbar { display: flex; align-items: center; gap: 10px; padding: 6px 0 14px; border-bottom: 1px solid var(--line); margin-bottom: 16px; position: sticky; top: 0; background: var(--bg); z-index: 5; }
-.topbar .ttl { flex: 1; font-weight: 700; font-size: 18px; display: flex; flex-direction: column; }
+.topbar .ttl { flex: 1; min-width: 0; font-weight: 700; font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-btn { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.tb-ico { font-weight: 800; }
 .topbar .ttl small { font-size: 11px; color: var(--muted); font-weight: 400; }
 .tb-right { display: flex; gap: 6px; }
 .btn { background: var(--bg3); border: 1px solid var(--line); padding: 8px 14px; border-radius: 8px; cursor: pointer; transition: background .1s; }
@@ -114,9 +117,39 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
 
 /* 로비 · 대기실 · 가림막 */
 .lobby-wrap { display: flex; flex-direction: column; gap: 12px; max-width: 640px; }
-.mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.mode-tab { background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 8px; cursor: pointer; font-weight: 700; color: var(--muted); }
-.mode-tab.on { background: var(--red2); border-color: var(--red); color: #fff; }
+.lobby-wrap { margin: 0 auto; width: 100%; }
+.lobby-head { display: flex; align-items: flex-start; gap: 10px; }
+.lh-sum { flex: 1; min-width: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.lobby-head .btn { flex: none; }
+.mode-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
+.mode-tab { background: transparent; border: 0; border-radius: 9px; padding: 8px 4px; cursor: pointer; font-weight: 700; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; font: inherit; font-weight: 700; }
+.mode-tab .mt-ico { font-size: 20px; line-height: 1.2; }
+.mode-tab .mt-lbl { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.mode-tab.on { background: var(--red2); color: #fff; }
+.mode-body { gap: 12px; }
+.field { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.field-label { color: var(--muted); font-size: 15px; flex: none; }
+.field > input { flex: 1; min-width: 0; max-width: 240px; }
+.field-value { font-size: 22px; min-width: 44px; text-align: center; }
+.stepper { display: flex; align-items: center; gap: 4px; }
+.stepper .btn { width: 44px; height: 44px; padding: 0; font-size: 20px; }
+.stepper b { font-size: 22px; min-width: 40px; text-align: center; }
+.note { font-size: 14px; line-height: 1.5; }
+.btn.block { width: 100%; min-height: 48px; font-size: 16px; font-weight: 700; }
+.or-line { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; margin-top: 4px; }
+.or-line::before, .or-line::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.join-row { display: flex; gap: 8px; }
+.join-row .code-input { flex: 1; min-width: 0; letter-spacing: 3px; font-size: 17px; text-align: center; }
+.join-row .btn { flex: none; min-width: 80px; }
+.names-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.names-grid input { width: 100%; min-width: 0; }
+.opt-panel { gap: 10px; }
+.opt-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.opt-row .field-label { min-width: 64px; }
+.seg { display: flex; flex: 1; min-width: 0; background: var(--bg3); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 3px; }
+.seg-btn { flex: 1; min-width: 0; background: transparent; border: 0; border-radius: 7px; padding: 8px 6px; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.seg-btn.on { background: var(--bg); color: var(--gold); font-weight: 700; box-shadow: inset 0 0 0 1px var(--gold); }
+.lobby-foot { display: flex; justify-content: center; padding: 6px 0 12px; }
 .fill-toggle { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
 .fill-toggle input { width: 18px; height: 18px; accent-color: var(--red); }
 .lobby { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; align-items: start; }
@@ -137,7 +170,12 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
 .eq-keys { display: grid; grid-template-columns: repeat(8, 44px); gap: 5px; }
 .eq-key { padding: 8px 0; font-size: 18px; font-weight: 800; }
 .eq-legend { font-size: 13px; }
-@media (max-width: 480px) { .eq-cell { width: 32px; height: 40px; font-size: 18px; } .eq-keys { grid-template-columns: repeat(8, 1fr); } }
+@media (max-width: 480px) {
+  .eq-cell { width: 33px; height: 42px; font-size: 19px; }
+  .eq-row { gap: 4px; }
+  .eq-keys { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; width: 100%; }
+  .eq-keys .eq-key { padding: 10px 0; min-width: 0; font-size: 19px; }
+}
 
 /* 그라데이션 */
 .gr-row { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -157,6 +195,9 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
 .hs-seat.me b { color: var(--gold); }
 .hs-seat.win { background: #1e3a2a; }
 .hs-seat.out { opacity: .4; }
+.hs-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.hs-btns > .hs-step { display: flex; align-items: center; justify-content: space-between; gap: 6px; grid-column: span 2; background: var(--bg3); border-radius: 8px; padding: 0 4px; }
+.hs-step b { font-size: 20px; min-width: 30px; text-align: center; }
 .hs-die { width: 70px; height: 70px; border-radius: 14px; background: var(--red2); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; }
 .hs-die b { font-size: 30px; line-height: 1; }
 .hs-die small { font-size: 11px; opacity: .8; }
@@ -183,6 +224,75 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
 .result-box { background: var(--bg2); border: 2px solid var(--gold); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 8px; }
 .result-head { display: flex; align-items: center; gap: 8px; font-size: 20px; }
 .result-body p { margin: 4px 0; }
+
+/* 무거운 13 받침대 */
+.h13-stands { display: flex; gap: 14px; align-items: flex-end; }
+.h13-cards { display: grid; grid-template-columns: repeat(7, 44px); gap: 6px; }
+.h13-cards .btn { padding-left: 0; padding-right: 0; }
+.h13-stand { align-items: center; gap: 4px; width: 110px; }
+.h13-pile { display: flex; flex-direction: column-reverse; gap: 3px; min-height: 170px; }
+.h13-rock { width: 70px; height: 22px; border-radius: 10px; background: #8d8d99; color: #111; text-align: center; font-weight: 800; font-size: 14px; }
+.h13-base { width: 100px; height: 12px; border-radius: 4px; }
+.h13-sum { text-align: center; }
+.h13-sum b { font-size: 22px; }
+@media (max-width: 600px) {
+  .h13-stands { gap: 6px; justify-content: space-between; }
+  .h13-stand { width: 32%; }
+  .h13-cards { grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .h13-pile { min-height: 96px; gap: 2px; }
+  .h13-rock { width: 56px; height: 20px; font-size: 14px; }
+  .h13-base { width: 88%; }
+  .h13-sum span { display: block; font-size: 13px; }
+}
+
+/* 공통: hidden 속성이 display:flex 등에 지지 않도록 */
+[hidden] { display: none !important; }
+
+/* 게임 상단: 상태 문구 + 남은 시간을 한 줄에 */
+.status-row { display: flex; align-items: center; gap: 12px; width: 100%; }
+.status-row > :first-child { flex: 1; min-width: 0; }
+.status-row .timer { background: var(--bg3); border-radius: 8px; padding: 4px 10px; white-space: nowrap; }
+.status-row .timer:empty { display: none; }
+
+/* 조작 영역 (휴대폰에서는 화면 아래에 붙음) */
+.dock:empty, .dock:has(> .col:empty), .dock:has(> .row:empty) { display: none; }
+
+/* ---------- 휴대폰 ---------- */
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  #app { padding: 10px 12px 90px; }
+  .topbar { padding: 4px 0 10px; margin-bottom: 10px; gap: 6px; }
+  .topbar .ttl { font-size: 17px; }
+  .topbar .btn { padding: 8px 10px; }
+  .tb-btn .lbl { display: none; }
+  .tb-btn { width: 44px; justify-content: center; font-size: 19px; }
+  .big { font-size: 21px; line-height: 1.3; }
+  .btn { padding: 11px 16px; font-size: 16px; min-height: 44px; }
+  .btn.sm { padding: 7px 12px; min-height: 38px; font-size: 15px; }
+  .panel { padding: 12px; }
+  .panel h4 { font-size: 15px; }
+  .stat { min-width: 64px; padding: 6px 10px; }
+  .stat b { font-size: 20px; }
+  .stat span { font-size: 13px; }
+  .tbl { font-size: 15px; }
+  .tbl th { font-size: 13px; }
+  .log { font-size: 14px; max-height: 200px; }
+  .muted { font-size: max(13px, 1em); }
+  .split { gap: 12px; }
+  .dock { position: sticky; bottom: 0; z-index: 6; margin: 0 -12px; padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px)); border-radius: 14px 14px 0 0; border: 1px solid var(--gold); border-bottom: none; background: var(--bg2); box-shadow: 0 -6px 18px rgba(0,0,0,.5); }
+  .result-box { padding: 12px; }
+  .result-head { font-size: 19px; }
+  /* HIT, STAY */
+  .hs-seat { gap: 8px; padding: 8px; }
+  .hs-seat > .col { min-width: 0 !important; flex: 0 0 92px; }
+  .hs-seat .muted { font-size: 13px !important; }
+  .hs-card { width: 32px; height: 44px; font-size: 18px; }
+  .hs-die { width: 62px; height: 62px; }
+  .hs-die small { font-size: 12px; }
+  /* 카드 장기 */
+  .cj-card { min-width: 0; padding: 6px 2px; font-size: 13px; }
+  .dock .cj-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+}
 
 /* 모달 & 토스트 */
 .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
@@ -275,7 +385,7 @@ I18N.add({
     'lobby.botsFill': '빈자리 {b}개는 봇이 채웁니다 (총 {t}명).', 'lobby.total': '총 {n}명이 한 화면에서 같이 합니다.',
     'lobby.curtainNote': '비밀 입력이 필요한 단계에서는 차례마다 화면을 가려 줍니다.',
     'lobby.start': '시작', 'lobby.botCount': '봇 수', 'lobby.meBots': '나 + 봇 {b}명 (총 {t}명)', 'lobby.name': '이름', 'lobby.me': '나',
-    'lobby.settings': '게임 설정', 'lobby.enterCode': '숫자 5자리 방 코드를 입력하세요', 'lobby.defaultNick': '플레이어',
+    'lobby.settings': '게임 설정', 'lobby.howTo': '📖 규칙', 'lobby.joinBtn': '참가', 'lobby.enterCode': '숫자 5자리 방 코드를 입력하세요', 'lobby.defaultNick': '플레이어',
     'wait.title': '{game} · 대기실', 'wait.connecting': '연결 중...', 'wait.joining': '방 {code}에 참가 중...', 'wait.back': '돌아가기',
     'wait.members': '참가자 {n} / {cap}', 'wait.waiting': '대기 중', 'wait.created': '방을 만들었어요', 'wait.tellCode': '친구에게 이 코드를 알려 주세요',
     'wait.matchWaiting': '랜덤 매칭 대기 중... 사람이 다 모이면 자동으로 시작해요', 'wait.start': '시작',
@@ -323,7 +433,7 @@ I18N.add({
     'lobby.botsFill': 'Bots fill {b} empty seat(s) ({t} players total).', 'lobby.total': '{n} players share one screen.',
     'lobby.curtainNote': 'When a step needs secret input, the screen is covered between turns.',
     'lobby.start': 'Start', 'lobby.botCount': 'Bots', 'lobby.meBots': 'You + {b} bot(s) ({t} players)', 'lobby.name': 'Name', 'lobby.me': 'Me',
-    'lobby.settings': 'Game settings', 'lobby.enterCode': 'Enter the 5-digit room code', 'lobby.defaultNick': 'Player',
+    'lobby.settings': 'Game settings', 'lobby.howTo': '📖 Rules', 'lobby.joinBtn': 'Join', 'lobby.enterCode': 'Enter the 5-digit room code', 'lobby.defaultNick': 'Player',
     'wait.title': '{game} · Waiting room', 'wait.connecting': 'Connecting...', 'wait.joining': 'Joining room {code}...', 'wait.back': 'Back',
     'wait.members': 'Players {n} / {cap}', 'wait.waiting': 'Waiting', 'wait.created': 'Room created', 'wait.tellCode': 'Share this code with your friends',
     'wait.matchWaiting': 'Waiting for a random match... starts automatically when the room is full', 'wait.start': 'Start',
@@ -371,7 +481,7 @@ I18N.add({
     'lobby.botsFill': '{b} 个空位由机器人补上（共 {t} 人）。', 'lobby.total': '共 {n} 人在同一个画面上玩。',
     'lobby.curtainNote': '需要秘密操作的步骤，每轮都会遮住画面。',
     'lobby.start': '开始', 'lobby.botCount': '机器人数量', 'lobby.meBots': '你 + {b} 个机器人（共 {t} 人）', 'lobby.name': '名字', 'lobby.me': '我',
-    'lobby.settings': '游戏设置', 'lobby.enterCode': '请输入5位数字房间码', 'lobby.defaultNick': '玩家',
+    'lobby.settings': '游戏设置', 'lobby.howTo': '📖 规则', 'lobby.joinBtn': '加入', 'lobby.enterCode': '请输入5位数字房间码', 'lobby.defaultNick': '玩家',
     'wait.title': '{game} · 等待室', 'wait.connecting': '连接中...', 'wait.joining': '正在加入房间 {code}...', 'wait.back': '返回',
     'wait.members': '参与者 {n} / {cap}', 'wait.waiting': '等待中', 'wait.created': '房间已创建', 'wait.tellCode': '把这个房间码告诉朋友',
     'wait.matchWaiting': '随机匹配中……人齐后自动开始', 'wait.start': '开始',
@@ -414,7 +524,7 @@ const scoreText = (s) => (s && typeof s === 'object' ? T('score.' + s.k, { v: s.
   <script>/* js/util.js */
 // 공용 유틸리티
 // 화면에 보이는 버전. 업데이트할 때마다 올려서, 서로 같은 버전인지 대기실에서 확인할 수 있게 합니다.
-const APP_VERSION = 'v16';
+const APP_VERSION = 'v18';
 const U = {
   rnd: (n) => Math.floor(Math.random() * n),
   rint: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),
@@ -573,6 +683,8 @@ function makeTimer(seconds, onTick, onEnd) {
 // 게임 UI 공용 조각
 const UIx = {
   secs: (deadline, now) => Math.max(0, Math.ceil((deadline - now) / 1000)),
+  // 게임 맨 위 한 줄: 상태 문구 + 남은 시간 (휴대폰에서 스크롤 없이 보이도록)
+  statusRow: (statusEl, timerEl) => h('div', { class: 'status-row' }, statusEl, timerEl),
   mmss(s) { return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; },
   // [{name, value, me, sub}]
   scoreboard(list) {
@@ -1247,13 +1359,13 @@ const App = (() => {
     screen = { fn: hub };
   }
 
-  function topbar(title, onBack, def, withLang) {
+  // 한 줄짜리 상단 바: 휴대폰에서는 글자 대신 기호만 (←, ?) 보여서 제목이 줄바꿈되지 않음
+  function topbar(title, onBack, def) {
+    const backLabel = (onBack === hub ? T('top.back') : T('top.leave')).replace(/^←\s*/, '');
     return h('div', { class: 'topbar' },
-      h('button', { class: 'btn ghost', onclick: onBack }, onBack === hub ? T('top.back') : T('top.leave')),
+      h('button', { class: 'btn ghost tb-btn', onclick: onBack, 'aria-label': backLabel }, h('span', { class: 'tb-ico' }, '←'), h('span', { class: 'lbl' }, backLabel)),
       h('div', { class: 'ttl' }, title),
-      h('div', { class: 'tb-right' },
-        withLang ? langPicker() : null,
-        def ? h('button', { class: 'btn ghost', onclick: () => showRules(def) }, T('top.rules')) : null));
+      def ? h('button', { class: 'btn ghost tb-btn', onclick: () => showRules(def), 'aria-label': T('top.rules') }, h('span', { class: 'tb-ico' }, '?'), h('span', { class: 'lbl' }, T('top.rules'))) : null);
   }
 
   // ---------------- 로비 ----------------
@@ -1279,23 +1391,25 @@ const App = (() => {
     };
     const RANGE = { online: [2, P.max], offline: [2, P.max], bots: [minBots, maxBots] };
 
-    const nick = h('input', { type: 'text', maxlength: 12, value: store.get('nick', ''), placeholder: T('lobby.nickname'), style: { width: '160px' } });
-    const codeIn = h('input', { type: 'text', inputmode: 'numeric', pattern: '[0-9]*', autocomplete: 'off', maxlength: 5, placeholder: T('lobby.codePh'), style: { width: '190px', letterSpacing: '3px' } });
+    const nick = h('input', { type: 'text', maxlength: 12, value: store.get('nick', ''), placeholder: T('lobby.nickname') });
+    const codeIn = h('input', { type: 'text', inputmode: 'numeric', pattern: '[0-9]*', autocomplete: 'off', maxlength: 5, placeholder: T('lobby.codePh'), class: 'code-input' });
     codeIn.addEventListener('input', () => { const v = codeIn.value.replace(/\D/g, '').slice(0, 5); if (v !== codeIn.value) codeIn.value = v; });
     const optBox = h('div', { class: 'col' });
     const tabs = h('div', { class: 'mode-tabs' });
     const body = h('div', { class: 'panel col mode-body' });
     const localNames = (() => { try { return JSON.parse(store.get('lnames', '[]')) || []; } catch (e) { return []; } })();
-    const small = (txt, cls = 'muted') => h('div', { class: cls, style: { fontSize: '13px' } }, txt);
+    const small = (txt, cls = 'muted') => h('div', { class: cls + ' note' }, txt);
 
-    function stepper(key, label) {
+    // 한 줄 설정: 왼쪽 이름, 오른쪽 조작
+    const field = (label, control) => h('div', { class: 'field' }, h('span', { class: 'field-label' }, label), control);
+    function stepper(key) {
       const [lo, hi] = RANGE[key];
-      const val = h('b', { style: { fontSize: '26px', minWidth: '40px', textAlign: 'center' } }, cnt[key]);
+      if (lo === hi) return h('b', { class: 'field-value' }, cnt[key]); // 바꿀 수 없으면 숫자만
       const set = (d) => { cnt[key] = U.clamp(cnt[key] + d, lo, hi); store.set(`n-${key}-${id}`, cnt[key]); renderBody(); };
-      return h('div', { class: 'col', style: { gap: '6px' } },
-        h('h4', { style: { margin: 0 } }, label),
-        h('div', { class: 'row' }, h('button', { class: 'btn', disabled: cnt[key] <= lo, onclick: () => set(-1) }, '−'), val,
-          h('button', { class: 'btn', disabled: cnt[key] >= hi, onclick: () => set(1) }, '+'), h('span', { class: 'muted' }, `(${lo}~${hi})`)));
+      return h('div', { class: 'stepper' },
+        h('button', { class: 'btn', disabled: cnt[key] <= lo, onclick: () => set(-1), 'aria-label': '−' }, '−'),
+        h('b', {}, cnt[key]),
+        h('button', { class: 'btn', disabled: cnt[key] >= hi, onclick: () => set(1), 'aria-label': '+' }, '+'));
     }
     function fillToggle() {
       const cb = h('input', { type: 'checkbox', id: 'fill-bots' });
@@ -1306,7 +1420,10 @@ const App = (() => {
     function renderTabs() {
       tabs.innerHTML = '';
       for (const k of ['online', 'offline', 'bots']) {
-        tabs.append(h('button', { class: 'mode-tab' + (mode === k ? ' on' : ''), onclick: () => { mode = k; store.set('mode-' + id, k); renderTabs(); renderBody(); } }, T('lobby.' + k)));
+        // "🌐 온라인" → 아이콘과 글자를 위아래로 (좁은 화면에서도 줄바꿈 없이)
+        const [ico, ...rest] = T('lobby.' + k).split(' ');
+        tabs.append(h('button', { class: 'mode-tab' + (mode === k ? ' on' : ''), onclick: () => { mode = k; store.set('mode-' + id, k); renderTabs(); renderBody(); } },
+          h('span', { class: 'mt-ico' }, ico), h('span', { class: 'mt-lbl' }, rest.join(' '))));
       }
     }
     const defaultName = (i) => T('lobby.playerN', { n: i + 1 });
@@ -1315,48 +1432,53 @@ const App = (() => {
       if (mode === 'online') {
         const n = cnt.online;
         const note = fill ? T('lobby.noteFill', { n }) : T('lobby.noteNoFill', { n: Math.max(2, minSeats) });
-        body.append(stepper('online', T('lobby.capacity')), fillToggle(), small(note),
-          h('div', { class: 'row' }, h('span', { class: 'muted' }, T('lobby.nickname')), nick),
-          h('div', { class: 'row' },
-            h('button', { class: 'btn primary', onclick: () => goOnline('match') }, T('lobby.match')),
-            h('button', { class: 'btn', onclick: () => goOnline('create') }, T('lobby.create'))),
+        body.append(
+          field(T('lobby.capacity'), stepper('online')),
+          fillToggle(), small(note),
+          field(T('lobby.nickname'), nick),
+          h('button', { class: 'btn primary block', onclick: () => goOnline('match') }, T('lobby.match')),
+          h('button', { class: 'btn block', onclick: () => goOnline('create') }, T('lobby.create')),
           small(T('lobby.matchNote')),
-          h('div', { class: 'row', style: { marginTop: '6px' } }, codeIn, h('button', { class: 'btn', onclick: joinByCode }, T('lobby.join'))));
+          h('div', { class: 'or-line' }, h('span', {}, T('lobby.join'))),
+          h('div', { class: 'join-row' }, codeIn, h('button', { class: 'btn', onclick: joinByCode }, T('lobby.joinBtn'))));
       } else if (mode === 'offline') {
         const n = cnt.offline;
         const bots = fill ? Math.max(0, minSeats - n) : 0;
         const short = !fill && n < minSeats;
-        const names = h('div', { class: 'col' });
+        const names = h('div', { class: 'names-grid' });
         for (let i = 0; i < n; i++) {
-          const inp = h('input', { type: 'text', maxlength: 12, value: localNames[i] || defaultName(i), style: { width: '150px' } });
+          const inp = h('input', { type: 'text', maxlength: 12, value: localNames[i] || defaultName(i), 'aria-label': defaultName(i) });
           inp.oninput = () => { localNames[i] = inp.value; store.set('lnames', JSON.stringify(localNames)); };
           names.append(inp);
         }
         const note = short ? T('lobby.minNeeded', { n: minSeats })
           : bots ? T('lobby.botsFill', { b: bots, t: n + bots }) : T('lobby.total', { n });
-        body.append(stepper('offline', T('lobby.people')), fillToggle(),
-          small(note, short ? 'bad' : 'muted'), small(T('lobby.curtainNote')),
+        body.append(
+          field(T('lobby.people'), stepper('offline')),
+          fillToggle(), small(note, short ? 'bad' : 'muted'),
           names,
-          h('div', {}, h('button', { class: 'btn primary', disabled: short, onclick: () => startLocal(def, [...names.querySelectorAll('input')].map((x, i) => x.value.trim() || defaultName(i)), bots, opts) }, T('lobby.start'))));
+          small(T('lobby.curtainNote')),
+          h('button', { class: 'btn primary block', disabled: short, onclick: () => startLocal(def, [...names.querySelectorAll('input')].map((x, i) => x.value.trim() || defaultName(i)), bots, opts) }, T('lobby.start')));
       } else {
         const b = cnt.bots;
-        const me = h('input', { type: 'text', maxlength: 12, value: store.get('solo-name', '') || T('lobby.me'), style: { width: '150px' } });
+        const me = h('input', { type: 'text', maxlength: 12, value: store.get('solo-name', '') || T('lobby.me') });
         me.oninput = () => store.set('solo-name', me.value);
-        body.append(stepper('bots', T('lobby.botCount')),
+        body.append(
+          field(T('lobby.botCount'), stepper('bots')),
           small(T('lobby.meBots', { b, t: b + 1 })),
-          h('div', { class: 'row' }, h('span', { class: 'muted' }, T('lobby.name')), me),
-          h('div', {}, h('button', { class: 'btn primary', onclick: () => startLocal(def, [me.value.trim() || T('lobby.me')], b, opts) }, T('lobby.start'))));
+          field(T('lobby.name'), me),
+          h('button', { class: 'btn primary block', onclick: () => startLocal(def, [me.value.trim() || T('lobby.me')], b, opts) }, T('lobby.start')));
       }
     }
 
     for (const o of def.options || []) {
-      const row = h('div', { class: 'row' }, h('span', { class: 'muted', style: { minWidth: '70px' } }, L(o.label)));
+      const seg = h('div', { class: 'seg' });
       const draw = () => {
-        row.querySelectorAll('button').forEach((b) => b.remove());
-        for (const [v, label] of o.choices) row.append(h('button', { class: 'btn sm' + (opts[o.key] === v ? ' on' : ''), onclick: () => { opts[o.key] = v; store.set(`opt-${id}-${o.key}`, v); draw(); } }, L(label)));
+        seg.innerHTML = '';
+        for (const [v, label] of o.choices) seg.append(h('button', { class: 'seg-btn' + (opts[o.key] === v ? ' on' : ''), onclick: () => { opts[o.key] = v; store.set(`opt-${id}-${o.key}`, v); draw(); } }, L(label)));
       };
       draw();
-      optBox.append(row);
+      optBox.append(h('div', { class: 'opt-row' }, h('span', { class: 'field-label' }, L(o.label)), seg));
     }
 
     const getNick = () => { const v = nick.value.trim() || T('lobby.defaultNick'); store.set('nick', v); return v; };
@@ -1391,10 +1513,14 @@ const App = (() => {
     }
     codeIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') joinByCode(); });
 
-    r.append(topbar(L(def.name), hub, def, true),
+    r.append(topbar(L(def.name), hub, def),
       h('div', { class: 'lobby-wrap' },
+        h('div', { class: 'lobby-head' },
+          h('div', { class: 'lh-sum' }, L(def.summary)),
+          h('button', { class: 'btn sm', onclick: () => showRules(def) }, T('lobby.howTo'))),
+        (def.options || []).length ? h('div', { class: 'panel col opt-panel' }, optBox) : null,
         tabs, body,
-        (def.options || []).length ? h('div', { class: 'panel col' }, h('h4', {}, T('lobby.settings')), optBox) : null));
+        h('div', { class: 'lobby-foot' }, langPicker())));
     renderTabs();
     renderBody();
     screen = { fn: lobby, arg: id };
@@ -1702,20 +1828,21 @@ window.addEventListener('DOMContentLoaded', () => App.hub());
   function ui(root, ctx) {
     let view = null, sel = null, dragging = false, cells = [], gridKey = null;
     const head = h('div', { class: 'big' });
-    const board = h('div', { class: 'board', style: { gridTemplateColumns: `repeat(${N}, 52px)` } });
+    // 칸 크기는 화면 너비에 맞춰 줄어듦 (최대 52px)
+    const board = h('div', { class: 'board', style: { gridTemplateColumns: `repeat(${N}, minmax(0, 1fr))`, width: '100%', maxWidth: `${N * 54}px` } });
     const sumEl = h('div', { class: 'muted' }, ' ');
     const timerEl = h('span', { class: 'timer' });
     const foundEl = h('div', { class: 'muted' });
     const scoreBox = h('div');
     const readyBox = h('div', { class: 'col', style: { alignItems: 'center', gap: '14px', padding: '40px 0' } });
-    const playBox = h('div', { class: 'col', style: { alignItems: 'center' } }, head, board, sumEl);
+    const playBox = h('div', { class: 'col', style: { alignItems: 'center' } }, UIx.statusRow(head, timerEl), board, sumEl);
     const msg = UIx.msgWatcher(ctx);
 
     const rectOf = () => { const [a, b] = sel; return [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])]; };
     function buildGrid() {
       board.innerHTML = ''; cells = [];
       view.grid.forEach((row, r) => row.forEach((v, c) => {
-        const el = h('div', { class: 'cell', style: { height: '52px', fontSize: '20px', cursor: 'pointer' }, 'data-r': r, 'data-c': c }, v);
+        const el = h('div', { class: 'cell', style: { aspectRatio: '1', fontSize: '20px', cursor: 'pointer' }, 'data-r': r, 'data-c': c }, v);
         cells.push(el); board.append(el);
       }));
     }
@@ -1756,7 +1883,6 @@ window.addEventListener('DOMContentLoaded', () => App.hub());
     root.append(h('div', { class: 'split' },
       h('div', {}, readyBox, playBox),
       h('div', { class: 'col' },
-        h('div', { class: 'panel row' }, h('span', {}, T('play.timeLeft')), h('span', { style: { flex: 1 } }), timerEl),
         h('div', { class: 'panel' }, foundEl),
         h('div', { class: 'panel col' }, h('h4', {}, T('play.scores')), scoreBox))));
 
@@ -1921,7 +2047,7 @@ window.addEventListener('DOMContentLoaded', () => App.hub());
     const sub = h('div', { class: 'muted' });
     const gridEl = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(4, 60px)', gap: '8px' } });
     const commEl = h('div', { class: 'row' });
-    const actions = h('div', { class: 'row' });
+    const actions = h('div', { class: 'row dock' }); // 휴대폰에서는 화면 아래에 붙음
     const result = h('div', { class: 'col' });
     const scoreBox = h('div');
 
@@ -2178,7 +2304,7 @@ window.addEventListener('DOMContentLoaded', () => App.hub());
   function ui(root, ctx) {
     let view = null, card = null, chip = null;
     const statusEl = h('div', { class: 'big' });
-    const standEl = h('div', { class: 'row', style: { gap: '14px', alignItems: 'flex-end' } });
+    const standEl = h('div', { class: 'h13-stands' });
     const ctrl = h('div', { class: 'col' });
     const playersEl = h('table', { class: 'tbl' });
     const logEl = h('div', { class: 'log' });
@@ -2203,7 +2329,7 @@ window.addEventListener('DOMContentLoaded', () => App.hub());
       if (v.me < 0) return;
       if (v.phase === 'choose' && !v.myChoice) {
         ctrl.append(h('h4', { class: 'muted', style: { margin: 0 } }, T('h13.rocks')),
-          h('div', { class: 'row' }, ...[0, 1, 2, 3, 4, 5, 6].map((x) => h('button', { class: 'btn' + (card === x ? ' on' : ''), disabled: !v.myCards.includes(x), style: { width: '44px', fontWeight: 800 }, onclick: () => { card = x; drawCtrl(); } }, x))),
+          h('div', { class: 'h13-cards' }, ...[0, 1, 2, 3, 4, 5, 6].map((x) => h('button', { class: 'btn' + (card === x ? ' on' : ''), disabled: !v.myCards.includes(x), style: { fontWeight: 800 }, onclick: () => { card = x; drawCtrl(); } }, x))),
           h('h4', { class: 'muted', style: { margin: 0 } }, T('h13.chips')),
           h('div', { class: 'row' }, ...['R', 'G', 'B', 'W'].map((k) => {
             const n = v.myChips.filter((c) => c === k).length;
@@ -2222,7 +2348,7 @@ window.addEventListener('DOMContentLoaded', () => App.hub());
     }
 
     root.append(h('div', { class: 'split' },
-      h('div', { class: 'col' }, statusEl, h('div', { class: 'panel' }, standEl), h('div', { class: 'panel col' }, ctrl)),
+      h('div', { class: 'col' }, statusEl, h('div', { class: 'panel' }, standEl), h('div', { class: 'panel col dock' }, ctrl)),
       h('div', { class: 'col' }, h('div', { class: 'panel' }, playersEl), h('div', { class: 'panel' }, h('h4', {}, T('play.log')), logEl))));
 
     return {
@@ -2233,18 +2359,19 @@ window.addEventListener('DOMContentLoaded', () => App.hub());
         standEl.innerHTML = '';
         for (const k of ['R', 'G', 'B']) {
           const tot = total(k);
-          standEl.append(h('div', { class: 'col', style: { alignItems: 'center', gap: '4px', width: '110px' } },
-            h('div', { style: { display: 'flex', flexDirection: 'column-reverse', gap: '3px', minHeight: '170px' } },
-              ...v.stands[k].map((x) => h('div', { style: { width: '70px', height: '22px', borderRadius: '10px', background: '#8d8d99', color: '#111', textAlign: 'center', fontWeight: 800, fontSize: '14px' } }, x))),
-            h('div', { style: { width: '100px', height: '12px', borderRadius: '4px', background: COL[k] } }),
-            h('div', { class: tot >= 9 ? 'bad' : '' }, h('b', { style: { fontSize: '22px' } }, tot), h('span', { class: 'muted' }, ' ' + T('h13.standInfo', { n: v.stands[k].length })))));
+          // 크기는 CSS(.h13-*)에서: 휴대폰에서는 더 작게
+          standEl.append(h('div', { class: 'col h13-stand' },
+            h('div', { class: 'h13-pile' },
+              ...v.stands[k].map((x) => h('div', { class: 'h13-rock' }, x))),
+            h('div', { class: 'h13-base', style: { background: COL[k] } }),
+            h('div', { class: 'h13-sum' + (tot >= 9 ? ' bad' : '') }, h('b', {}, tot), h('span', { class: 'muted' }, ' ' + T('h13.standInfo', { n: v.stands[k].length })))));
         }
         playersEl.innerHTML = '';
         playersEl.append(h('tr', {}, h('th', {}, T('h13.col.player')), h('th', {}, T('h13.col.round')), h('th', {}, T('h13.col.cards')), h('th', {}, T('h13.col.pen'))));
         v.players.forEach((p, i) => playersEl.append(h('tr', { class: i === v.me ? 'me' : '' },
           h('td', {}, (v.cur === i ? '▶ ' : '') + (v.tiebreak === i ? '⚑ ' : '') + v.names[i]),
           h('td', {}, v.choices ? h('span', {}, dot(v.choices[i].chip), v.choices[i].card) : p.chosen ? '✓' : '…'),
-          h('td', { style: { fontSize: '12px' } }, p.cards.join(' ')),
+          h('td', { style: { fontSize: '13px', letterSpacing: '1px' } }, p.cards.join(' ')),
           h('td', {}, h('b', {}, p.pen)))));
         logEl.innerHTML = '';
         v.log.forEach((e) => logEl.append(logLine(e)));
@@ -2499,9 +2626,8 @@ window.addEventListener('DOMContentLoaded', () => App.hub());
     const iv = setInterval(tickTimer, 250);
 
     root.append(h('div', { class: 'split' },
-      h('div', { class: 'col', style: { alignItems: 'center' } }, head, box, svgWrap),
+      h('div', { class: 'col', style: { alignItems: 'center' } }, UIx.statusRow(head, timerEl), box, svgWrap),
       h('div', { class: 'col' },
-        h('div', { class: 'panel row' }, h('span', {}, T('play.timeLeft')), h('span', { style: { flex: 1 } }), timerEl),
         h('div', { class: 'panel col' }, h('h4', {}, T('play.progress')), scoreBox),
         h('div', { class: 'panel col' }, h('div', { class: 'muted', style: { fontSize: '13px' } }, T('lf.help')),
           h('div', {}, h('button', { class: 'btn', onclick: () => { edges = {}; draw(); ctx.send({ t: 'lines', lines: [] }); } }, T('lf.clear')))))));
@@ -3086,10 +3212,10 @@ window.addEventListener('DOMContentLoaded', () => App.hub());
         const win = v.roundResult && v.roundResult.winners.includes(i);
         table.append(h('div', { class: 'hs-seat' + (v.turn === i ? ' turn' : '') + (i === v.me ? ' me' : '') + (win ? ' win' : '') },
           h('div', { class: 'col', style: { gap: '2px', minWidth: '110px' } }, h('b', {}, (v.turn === i ? '▶ ' : '') + n),
-            h('span', { class: 'muted', style: { fontSize: '12px' } }, `${T('hs.chips')} ${v.chips[i]}` + (v.put[i] ? ` · ${T('hs.putTag', { n: v.put[i] })}` : ''))),
+            h('span', { class: 'muted', style: { fontSize: '13px' } }, `${T('hs.chips')} ${v.chips[i]}` + (v.put[i] ? ` · ${T('hs.putTag', { n: v.put[i] })}` : ''))),
           h('div', { class: 'row', style: { gap: '4px' } }, ...hd.map(cardEl)),
           known != null && !v.folded[i] ? h('span', { class: known > v.limit ? 'bad' : 'good' }, `= ${known}`) : null,
-          h('span', { class: 'muted', style: { fontSize: '12px' } }, tags.join(' · '))));
+          h('span', { class: 'muted', style: { fontSize: '13px' } }, tags.join(' · '))));
       });
       drawCtrl();
       logEl.innerHTML = ''; v.log.forEach((e) => logEl.append(logLine(e)));
@@ -3112,17 +3238,18 @@ window.addEventListener('DOMContentLoaded', () => App.hub());
       const minRaise = v.bet + 1;
       raiseTo = U.clamp(raiseTo || minRaise, minRaise, v.cap);
       const canRaise = v.cap >= minRaise;
-      ctrl.append(h('div', { class: 'hl' }, T('hs.betQ')),
-        h('div', { class: 'row' },
+      // 1줄: 콜/체크 · 폴드 · 최대   2줄: − 금액 + · 레이즈  (휴대폰에서 두 줄로 끝나게)
+      ctrl.append(h('div', { class: 'hl' }, T('hs.betQ') + ' · ' + T('hs.capShort', { n: v.cap })),
+        h('div', { class: 'hs-btns' },
           h('button', { class: 'btn primary', onclick: () => ctx.send({ t: 'call' }) }, toCall ? T('hs.call', { n: toCall }) : T('hs.check')),
-          h('button', { class: 'btn', onclick: () => ctx.send({ t: 'fold' }) }, T('hs.fold'))),
-        canRaise ? h('div', { class: 'row' },
-          h('button', { class: 'btn sm', disabled: raiseTo <= minRaise, onclick: () => { raiseTo--; drawCtrl(); } }, '−'),
-          h('b', { style: { minWidth: '34px', textAlign: 'center' } }, raiseTo),
-          h('button', { class: 'btn sm', disabled: raiseTo >= v.cap, onclick: () => { raiseTo++; drawCtrl(); } }, '+'),
-          h('button', { class: 'btn', onclick: () => ctx.send({ t: 'raise', to: raiseTo }) }, T('hs.raiseTo', { n: raiseTo })),
-          h('button', { class: 'btn', onclick: () => ctx.send({ t: 'raise', to: v.cap }) }, T('hs.allin', { n: v.cap }))) : '',
-        h('div', { class: 'muted', style: { fontSize: '12px' } }, T('hs.capNote', { n: v.cap })));
+          h('button', { class: 'btn', onclick: () => ctx.send({ t: 'fold' }) }, T('hs.fold')),
+          canRaise ? h('button', { class: 'btn', onclick: () => ctx.send({ t: 'raise', to: v.cap }) }, T('hs.allin', { n: v.cap })) : ''),
+        canRaise ? h('div', { class: 'hs-btns' },
+          h('div', { class: 'hs-step' },
+            h('button', { class: 'btn sm', disabled: raiseTo <= minRaise, onclick: () => { raiseTo--; drawCtrl(); } }, '−'),
+            h('b', {}, raiseTo),
+            h('button', { class: 'btn sm', disabled: raiseTo >= v.cap, onclick: () => { raiseTo++; drawCtrl(); } }, '+')),
+          h('button', { class: 'btn', onclick: () => ctx.send({ t: 'raise', to: raiseTo }) }, T('hs.raiseTo', { n: raiseTo }))) : '');
     }
     function tickTimer() {
       if (!view) return;
@@ -3131,9 +3258,8 @@ window.addEventListener('DOMContentLoaded', () => App.hub());
     const iv = setInterval(tickTimer, 250);
 
     root.append(h('div', { class: 'split' },
-      h('div', { class: 'col' }, status, center, table, h('div', { class: 'panel col' }, ctrl)),
+      h('div', { class: 'col' }, UIx.statusRow(status, timerEl), center, table, h('div', { class: 'panel col dock' }, ctrl)),
       h('div', { class: 'col' },
-        h('div', { class: 'panel row' }, h('span', {}, T('play.timeLeft')), h('span', { style: { flex: 1 } }), timerEl),
         h('div', { class: 'panel' }, h('h4', {}, T('play.log')), logEl))));
 
     return {
@@ -3152,21 +3278,21 @@ window.addEventListener('DOMContentLoaded', () => App.hub());
     ko: { 'hs.limit': '리밋', 'hs.pot': '판돈', 'hs.base': '기본 베팅', 'hs.currentBet': '현재 베팅', 'hs.outTag': '탈락', 'hs.firstTag': '선', 'hs.foldTag': '폴드',
       'hs.stayTag': '스테이', 'hs.allinTag': '올인', 'hs.chips': '칩', 'hs.putTag': '이번에 {n}', 'hs.roundWinners': '{names} 승리 — 판돈 {n}칩',
       'hs.waiting': '{name}의 차례를 기다리는 중', 'hs.hitQ': '카드를 더 받을까요?', 'hs.betQ': '베팅하세요', 'hs.call': '콜 ({n})', 'hs.check': '체크',
-      'hs.fold': '폴드', 'hs.raiseTo': '{n}까지 레이즈', 'hs.allin': '최대 ({n})', 'hs.capNote': '이번 베팅의 최대치는 {n}칩 (가장 적은 칩을 가진 사람 기준)',
+      'hs.fold': '폴드', 'hs.raiseTo': '{n}까지 레이즈', 'hs.allin': '최대 ({n})', 'hs.capNote': '이번 베팅의 최대치는 {n}칩 (가장 적은 칩을 가진 사람 기준)', 'hs.capShort': '최대 {n}칩',
       'hs.phase.bet1': '라운드 {r} — 첫 번째 베팅', 'hs.phase.hit': '라운드 {r} — 히트 / 스테이', 'hs.phase.bet2': '라운드 {r} — 두 번째 베팅', 'hs.phase.show': '라운드 {r} — 공개',
       'hs.log.round': '— 라운드 {r} · 리밋 {limit} · 기본 베팅 {base} —', 'hs.log.call': '{name}: 콜 {n}', 'hs.log.check': '{name}: 체크', 'hs.log.raise': '{name}: {n}까지 레이즈',
       'hs.log.fold': '{name}: 폴드', 'hs.log.hit': '{name}: 히트 ({v})', 'hs.log.stay': '{name}: 스테이', 'hs.log.win': '{names}: 판돈 {n}칩 획득', 'hs.log.out': '{name} 탈락' },
     en: { 'hs.limit': 'Limit', 'hs.pot': 'Pot', 'hs.base': 'Base bet', 'hs.currentBet': 'Current bet', 'hs.outTag': 'Out', 'hs.firstTag': 'First', 'hs.foldTag': 'Folded',
       'hs.stayTag': 'Stayed', 'hs.allinTag': 'All-in', 'hs.chips': 'Chips', 'hs.putTag': '{n} in', 'hs.roundWinners': '{names} win(s) — pot {n} chips',
       'hs.waiting': "Waiting for {name}'s move", 'hs.hitQ': 'Take another card?', 'hs.betQ': 'Your bet', 'hs.call': 'Call ({n})', 'hs.check': 'Check',
-      'hs.fold': 'Fold', 'hs.raiseTo': 'Raise to {n}', 'hs.allin': 'Max ({n})', 'hs.capNote': 'Max bet this round is {n} chips (the smallest stack at the table)',
+      'hs.fold': 'Fold', 'hs.raiseTo': 'Raise to {n}', 'hs.allin': 'Max ({n})', 'hs.capNote': 'Max bet this round is {n} chips (the smallest stack at the table)', 'hs.capShort': 'max {n}',
       'hs.phase.bet1': 'Round {r} — first betting', 'hs.phase.hit': 'Round {r} — hit or stay', 'hs.phase.bet2': 'Round {r} — second betting', 'hs.phase.show': 'Round {r} — showdown',
       'hs.log.round': '— Round {r} · limit {limit} · base bet {base} —', 'hs.log.call': '{name}: call {n}', 'hs.log.check': '{name}: check', 'hs.log.raise': '{name}: raise to {n}',
       'hs.log.fold': '{name}: fold', 'hs.log.hit': '{name}: hit ({v})', 'hs.log.stay': '{name}: stay', 'hs.log.win': '{names}: won the pot of {n}', 'hs.log.out': '{name} is out' },
     zh: { 'hs.limit': '上限', 'hs.pot': '底池', 'hs.base': '基础下注', 'hs.currentBet': '当前下注', 'hs.outTag': '淘汰', 'hs.firstTag': '先手', 'hs.foldTag': '弃牌',
       'hs.stayTag': '停牌', 'hs.allinTag': '全押', 'hs.chips': '筹码', 'hs.putTag': '本轮 {n}', 'hs.roundWinners': '{names} 获胜 — 底池 {n} 筹码',
       'hs.waiting': '等待 {name} 行动', 'hs.hitQ': '要再拿一张牌吗？', 'hs.betQ': '请下注', 'hs.call': '跟注（{n}）', 'hs.check': '过牌',
-      'hs.fold': '弃牌', 'hs.raiseTo': '加注到 {n}', 'hs.allin': '最大（{n}）', 'hs.capNote': '本轮最多下注 {n} 筹码（按筹码最少的人计算）',
+      'hs.fold': '弃牌', 'hs.raiseTo': '加注到 {n}', 'hs.allin': '最大（{n}）', 'hs.capNote': '本轮最多下注 {n} 筹码（按筹码最少的人计算）', 'hs.capShort': '最多 {n}',
       'hs.phase.bet1': '第 {r} 轮 — 第一次下注', 'hs.phase.hit': '第 {r} 轮 — 要牌 / 停牌', 'hs.phase.bet2': '第 {r} 轮 — 第二次下注', 'hs.phase.show': '第 {r} 轮 — 亮牌',
       'hs.log.round': '— 第 {r} 轮 · 上限 {limit} · 基础下注 {base} —', 'hs.log.call': '{name}：跟注 {n}', 'hs.log.check': '{name}：过牌', 'hs.log.raise': '{name}：加注到 {n}',
       'hs.log.fold': '{name}：弃牌', 'hs.log.hit': '{name}：要牌（{v}）', 'hs.log.stay': '{name}：停牌', 'hs.log.win': '{names}：赢得底池 {n}', 'hs.log.out': '{name} 被淘汰' },
@@ -3401,9 +3527,8 @@ window.addEventListener('DOMContentLoaded', () => App.hub());
     const iv = setInterval(tickTimer, 250);
 
     root.append(h('div', { class: 'split' },
-      h('div', { class: 'col' }, status, sub, area),
+      h('div', { class: 'col' }, UIx.statusRow(status, timerEl), sub, area),
       h('div', { class: 'col' },
-        h('div', { class: 'panel row' }, h('span', {}, T('play.timeLeft')), h('span', { style: { flex: 1 } }), timerEl),
         h('div', { class: 'panel col' }, side))));
 
     return {
@@ -3705,10 +3830,9 @@ window.addEventListener('DOMContentLoaded', () => App.hub());
     const iv = setInterval(tickTimer, 250);
 
     root.append(h('div', { class: 'split' },
-      h('div', { class: 'col', style: { alignItems: 'center' } }, status, sub, svgWrap),
+      h('div', { class: 'col', style: { alignItems: 'center' } }, UIx.statusRow(status, timerEl), sub, svgWrap,
+        h('div', { class: 'panel col dock', style: { width: '100%', boxSizing: 'border-box' } }, ctrl)),
       h('div', { class: 'col' },
-        h('div', { class: 'panel row' }, h('span', {}, T('play.timeLeft')), h('span', { style: { flex: 1 } }), timerEl),
-        h('div', { class: 'panel col' }, ctrl),
         h('div', { class: 'panel col' }, info))));
 
     return {
@@ -4069,9 +4193,8 @@ window.addEventListener('DOMContentLoaded', () => App.hub());
     const iv = setInterval(tickTimer, 250);
 
     root.append(h('div', { class: 'split' },
-      h('div', { class: 'col', style: { alignItems: 'center' } }, status, sub, boardWrap, h('div', { class: 'panel col', style: { width: '100%' } }, ctrl)),
+      h('div', { class: 'col', style: { alignItems: 'center' } }, UIx.statusRow(status, timerEl), sub, boardWrap, h('div', { class: 'panel col dock', style: { width: '100%', boxSizing: 'border-box' } }, ctrl)),
       h('div', { class: 'col' },
-        h('div', { class: 'panel row' }, h('span', {}, T('play.timeLeft')), h('span', { style: { flex: 1 } }), timerEl),
         h('div', { class: 'panel col' }, side))));
 
     return {
@@ -4453,9 +4576,8 @@ window.addEventListener('DOMContentLoaded', () => App.hub());
     const iv = setInterval(tickTimer, 250);
 
     root.append(h('div', { class: 'split' },
-      h('div', { class: 'col' }, status, slotRow, errEl, keypad, actions, h('div', { class: 'eq-legend muted' }, T('eq.legend')), mine),
+      h('div', { class: 'col' }, UIx.statusRow(status, timerEl), slotRow, errEl, keypad, actions, h('div', { class: 'eq-legend muted' }, T('eq.legend')), mine),
       h('div', { class: 'col' },
-        h('div', { class: 'panel row' }, h('span', {}, T('play.timeLeft')), h('span', { style: { flex: 1 } }), timerEl),
         h('div', { class: 'panel col' }, secretEl),
         h('div', { class: 'panel col' }, theirs))));
 
